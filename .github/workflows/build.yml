@@ -1,0 +1,42 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tìm thư mục chứa build.gradle
+        id: find
+        run: |
+          f=$(find . -name build.gradle -not -path './.git/*' | head -n1)
+          echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.12
+
+      - name: Build
+        working-directory: ${{ steps.find.outputs.dir }}
+        shell: bash
+        run: |
+          set +e
+          gradle build --console=plain 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          echo "=================== TÓM TẮT LỖI (copy phần này) ==================="
+          grep -nE "error:|What went wrong|Could not|FAILED" -A3 build.log | head -80
+          exit $code
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ElementMagic-v3
+          path: ${{ steps.find.outputs.dir }}/build/libs/*.jar
