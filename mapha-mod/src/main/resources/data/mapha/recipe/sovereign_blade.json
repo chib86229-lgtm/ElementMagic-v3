@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "mapha:thunder_sword"
+    },
+    {
+      "item": "mapha:venom_blade"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": {
+    "id": "mapha:sovereign_blade",
+    "count": 1
+  }
+}

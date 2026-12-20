@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_sword"
+    },
+    {
+      "item": "mapha:wolf_king_fang"
+    },
+    {
+      "item": "mapha:wolf_king_fang"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    }
+  ],
+  "result": {
+    "id": "mapha:thunder_sword",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "F",
+    "S"
+  ],
+  "key": {
+    "F": {
+      "item": "mapha:wolf_king_fang"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "mapha:fang_sword",
+    "count": 1
+  }
+}

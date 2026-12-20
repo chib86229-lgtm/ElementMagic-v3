@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mapha:item/mana_potion_huyen_thoai"
+  }
+}

@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "mapha",
+	"version": "${version}",
+	"name": "ElementMagic v3",
+	"description": "ElementMagic v3: 6 nguyên tố ma pháp (Lửa, Băng, Nước, Cây, Đất, Lôi) cùng hệ Độc, Tình Yêu, Bóng Tối của quái/boss; vùng ma pháp, quái, 5 boss, thuốc hồi mana, giáp dân làng và kiếm theo phẩm.",
+	"authors": [
+		"Bạn"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/mapha/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"vn.mapha.MaphaMod"
+		],
+		"client": [
+			"vn.mapha.client.MaphaClient"
+		]
+	},
+	"mixins": [
+		"mapha.mixins.json",
+		{
+			"config": "mapha.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
